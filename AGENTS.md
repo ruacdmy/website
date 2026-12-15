@@ -20,3 +20,11 @@ Consult these guides before working on related tasks:
 - [Adding or managing content](https://docs.astro.build/en/guides/content-collections/)
 - [Adding styles or using Tailwind](https://docs.astro.build/en/guides/styling/)
 - [Supporting multiple languages](https://docs.astro.build/en/guides/internationalization/)
+
+## Writing project documentation
+
+- Write the README and files under `docs/` in Japanese for developers working in a terminal.
+- Keep agent-specific execution instructions in AGENTS.md. Do not turn them into developer requirements unless the user explicitly requests it.
+- Document `bun run dev` for interactive development. Explain how to open the displayed URL and stop the server with Ctrl+C before reusing the terminal.
+- Verify commands against `package.json` and examples against the current project. Label examples clearly and distinguish them from project rules.
+- When a workflow changes, update all affected guides and check their links and formatting.
