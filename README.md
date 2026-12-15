@@ -1,0 +1,45 @@
+# 響立うなうな学院ホームページ
+
+響立うなうな学院の公式ホームページです。Astro で構築し、依存関係の管理と開発コマンドの実行には Bun を使います。
+
+## 開発を始める
+
+Node.js 22.23.4 以上と Bun 1.4.4 以上を用意し、プロジェクトのルートで次のコマンドを実行します。
+
+```sh
+bun install
+bun run dev
+```
+
+起動時に表示された URL をブラウザで開きます。
+
+クローンから動作確認までの手順は[セットアップガイド](docs/setup.md)を参照してください。
+
+## よく使うコマンド
+
+| コマンド               | 内容                                     |
+| ---------------------- | ---------------------------------------- |
+| `bun run dev`          | 開発サーバーをバックグラウンドで起動     |
+| `bun run check`        | lint、書式チェック、型チェックを順に実行 |
+| `bun run lint`         | Oxlint でコードを検査                    |
+| `bun run lint:fix`     | Oxlint で自動修正できる問題を修正        |
+| `bun run format:check` | Oxfmt で書式を確認                       |
+| `bun run format`       | Oxfmt でファイルを整形                   |
+| `bun run typecheck`    | Astro の型エラーなどを確認               |
+| `bun run build`        | 公開用ファイルを `dist/` に出力          |
+| `bun run preview`      | 直近のビルド結果をローカルで表示         |
+
+## 主なファイルとディレクトリ
+
+| パス                                           | 内容                                             |
+| ---------------------------------------------- | ------------------------------------------------ |
+| [src/pages/index.astro](src/pages/index.astro) | トップページ（`/`）                              |
+| [public/](public/)                             | ファビコンなど、そのまま配信する静的ファイル     |
+| [astro.config.mjs](astro.config.mjs)           | Astro の設定                                     |
+| [package.json](package.json)                   | 開発コマンド、依存関係、Node.js のバージョン要件 |
+
+## 変更をコミットする
+
+`main` から作業用ブランチを作成します。コミットメッセージは Conventional Commits に沿って、たとえば `docs(setup): 開発サーバーの停止手順を追加` と書きます。
+
+変更の種類や対象範囲の選び方は[コミットルール](docs/commit.md)を参照してください。
