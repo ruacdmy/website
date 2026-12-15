@@ -1,6 +1,12 @@
 ---
+import { getCollection, type CollectionEntry } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 import Hero from '../components/hero.astro';
+
+const news: CollectionEntry<'news'>[] = await getCollection('news');
+const latestNews = news
+  .toSorted((a, b) => b.data.date.localeCompare(a.data.date) || a.id.localeCompare(b.id))
+  .slice(0, 5);
 ---
 
 <Layout>
@@ -8,8 +14,21 @@ import Hero from '../components/hero.astro';
     <Hero />
 
     <section id="news">
-      <h2>ニュース</h2>
-      <p>現在、お知らせはありません。</p>
+      <h2>新着情報</h2>
+      {latestNews.length ? (
+        <ul>
+          {latestNews.map(({ id, data }) => (
+            <li>
+              <a href={`/news/${id}/`}>
+                <time datetime={data.date}>{data.date.replaceAll('-', '.')}</time>
+                <span>{data.title}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p>現在、お知らせはありません。</p>
+      )}
     </section>
 
     <section id="about">
@@ -78,6 +97,55 @@ import Hero from '../components/hero.astro';
     font-size: clamp(1rem, 1.5vw, 1.25rem);
     line-height: 2;
     text-wrap: balance;
+  }
+
+  #news ul {
+    max-width: 54rem;
+    margin: 0 auto;
+    padding: 0;
+    list-style: none;
+    text-align: left;
+    border-top: 1px solid #cbdcf8;
+  }
+
+  #news a {
+    display: grid;
+    grid-template-columns: 8rem 1fr auto;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.5rem 1rem;
+    border-bottom: 1px solid #cbdcf8;
+    font-size: 1.125rem;
+    color: inherit;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+
+  #news time {
+    color: #285ecc;
+    font-size: 1rem;
+  }
+
+  #news a::after {
+    content: '→';
+    color: #285ecc;
+  }
+
+  #news a:is(:hover, :focus-visible) span {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+
+  @media (max-width: 40rem) {
+    #news a {
+      grid-template-columns: 1fr auto;
+      gap: 0.5rem 1rem;
+      padding-inline: 0;
+    }
+
+    #news time {
+      grid-column: 1 / -1;
+    }
   }
 
   .intro span {
