@@ -1,0 +1,62 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+
+export async function getStaticPaths() {
+  const news: CollectionEntry<'news'>[] = await getCollection('news');
+  return news.map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+
+interface Props {
+  entry: CollectionEntry<'news'>;
+}
+
+const { entry } = Astro.props;
+const { title, date } = entry.data;
+const { Content } = await render(entry);
+---
+
+<Layout title={title}>
+  <main>
+    <article>
+      <time datetime={date}>{date.replaceAll('-', '.')}</time>
+      <h1>{title}</h1>
+      <Content />
+    </article>
+    <a href="/#news">← 新着情報に戻る</a>
+  </main>
+</Layout>
+
+<style>
+  main {
+    max-width: 44rem;
+    margin: auto;
+    padding: clamp(3rem, 8vw, 7rem) 6vw;
+    color: #182f56;
+    font-size: 1.125rem;
+    line-height: 2;
+    overflow-wrap: anywhere;
+  }
+
+  time,
+  a {
+    color: #285ecc;
+  }
+
+  h1 {
+    margin: 0.5rem 0 2rem;
+    font-size: clamp(1.6rem, 4vw, 2.5rem);
+    line-height: 1.5;
+  }
+
+  article {
+    margin-bottom: 2rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid #cbdcf8;
+  }
+
+  article :global(img) {
+    max-width: 100%;
+    height: auto;
+  }
+</style>

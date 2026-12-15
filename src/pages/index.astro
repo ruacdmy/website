@@ -1,16 +1,191 @@
 ---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/hero.astro';
+
+const news: CollectionEntry<'news'>[] = await getCollection('news');
+const latestNews = news
+  .toSorted((a, b) => b.data.date.localeCompare(a.data.date) || a.id.localeCompare(b.id))
+  .slice(0, 5);
 ---
 
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" href="/favicon.ico" />
-    <meta name="viewport" content="width=device-width" />
-    <meta name="generator" content={Astro.generator} />
-    <title>Astro</title>
-  </head>
-  <body>
-    <h1>Astro</h1>
-  </body>
-</html>
+<Layout>
+  <main>
+    <Hero />
+
+    <section id="news">
+      <h2>新着情報</h2>
+      {latestNews.length ? (
+        <ul>
+          {latestNews.map(({ id, data }) => (
+            <li>
+              <a href={`/news/${id}/`}>
+                <time datetime={data.date}>{data.date.replaceAll('-', '.')}</time>
+                <span>{data.title}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p>現在、お知らせはありません。</p>
+      )}
+    </section>
+
+    <section id="about">
+      <h2>うな学とは？</h2>
+      <p class="intro">
+        <span>音街ウナを愛する仲間が集う</span>
+        年齢や経験に関係なく自由に交流できるサーバーです！
+      </p>
+      <ul>
+        <li>初心者でも入りやすい雰囲気</li>
+        <li>好き同士だから共有しやすい</li>
+        <li>部活動のような技術促進対応</li>
+        <li>お試し入会可能！</li>
+      </ul>
+      <p class="invitation">ご参加お待ちしております！</p>
+    </section>
+
+    <section id="activities">
+      <h2>活動実績</h2>
+      <p>これまでの活動を紹介するページを準備しています。</p>
+    </section>
+
+    <section id="team">
+      <h2>運営紹介</h2>
+      <p>運営メンバーの紹介を準備しています。</p>
+    </section>
+  </main>
+</Layout>
+
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html) {
+      scroll-behavior: smooth;
+    }
+  }
+
+  section {
+    padding: clamp(4rem, 8vw, 8rem) 6vw;
+    color: #182f56;
+    text-align: center;
+  }
+
+  #news,
+  #activities {
+    background: #f3f7ff;
+  }
+
+  h2 {
+    margin: 0 0 2rem;
+    font-size: clamp(1.4rem, 4vw, 2.75rem);
+    font-weight: 400;
+  }
+
+  h2::after {
+    content: '';
+    display: block;
+    width: 3rem;
+    height: 3px;
+    margin: 1rem auto 0;
+    background: #70a1ff;
+  }
+
+  p {
+    max-width: 36em;
+    margin: 0.75rem auto 0;
+    font-size: clamp(1rem, 1.5vw, 1.25rem);
+    line-height: 2;
+    text-wrap: balance;
+  }
+
+  #news ul {
+    max-width: 54rem;
+    margin: 0 auto;
+    padding: 0;
+    list-style: none;
+    text-align: left;
+    border-top: 1px solid #cbdcf8;
+  }
+
+  #news a {
+    display: grid;
+    grid-template-columns: 8rem 1fr auto;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.5rem 1rem;
+    border-bottom: 1px solid #cbdcf8;
+    font-size: 1.125rem;
+    color: inherit;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+
+  #news time {
+    color: #285ecc;
+    font-size: 1rem;
+  }
+
+  #news a::after {
+    content: '→';
+    color: #285ecc;
+  }
+
+  #news a:is(:hover, :focus-visible) span {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+
+  @media (max-width: 40rem) {
+    #news a {
+      grid-template-columns: 1fr auto;
+      gap: 0.5rem 1rem;
+      padding-inline: 0;
+    }
+
+    #news time {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .intro span {
+    display: block;
+    font-size: 1.25em;
+  }
+
+  #about ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+    gap: 0.75rem 2rem;
+    max-width: 46rem;
+    margin: clamp(2rem, 4vw, 3rem) auto;
+    padding: 0;
+    list-style: none;
+    text-align: left;
+  }
+
+  #about li {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    padding: 1rem 0.5rem;
+    border-bottom: 1px solid #d6e4ff;
+    font-size: clamp(1rem, 1.5vw, 1.125rem);
+    line-height: 1.6;
+  }
+
+  #about li::before {
+    content: '';
+    flex: none;
+    width: 0.75em;
+    height: 0.4em;
+    border: solid #4279df;
+    border-width: 0 0 0.15em 0.15em;
+    transform: translateY(-0.1em) rotate(-45deg);
+  }
+
+  .invitation {
+    color: #285ecc;
+    font-size: clamp(1.125rem, 2vw, 1.5rem);
+  }
+</style>

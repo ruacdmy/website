@@ -1,0 +1,98 @@
+<section class="hero" aria-labelledby="hero-title">
+  <div>
+    <h1 id="hero-title">
+      <span>音街ウナ</span>と共に活きる
+    </h1>
+    <p>
+      響立うなうな学院は「音街ウナ」を
+      <br />
+      全世界に広めるためのコミュニティです。
+    </p>
+    <a href="#about">詳しく見る</a>
+  </div>
+  <img src="/favicon.svg" alt="響立うなうな学院のロゴ" width="400" height="400" />
+</section>
+
+<style>
+  .hero {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    align-items: center;
+    column-gap: 4vw;
+    box-sizing: border-box;
+    min-height: 100svh;
+    padding: 5svh 5vw;
+    color: #182f56;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: 5vw;
+    line-height: 1.4;
+  }
+
+  span {
+    color: #70a1ff;
+  }
+
+  p {
+    margin: 1.25rem 10px 0;
+    font-size: 1.8rem;
+    line-height: 1.9;
+    text-wrap: pretty;
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin: 2rem 10px 0;
+    padding: 0.9rem 2rem;
+    border-radius: 2rem;
+    background: #285ecc;
+    color: white;
+    font-size: 1.125rem;
+    text-decoration: none;
+  }
+
+  a::after {
+    content: '';
+    width: 0.5rem;
+    height: 0.5rem;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    transform: translateY(-2px) rotate(45deg);
+  }
+
+  a:hover,
+  a:focus-visible {
+    background: #1949aa;
+  }
+
+  img {
+    width: 100%;
+    height: auto;
+    justify-self: center;
+  }
+
+  @media (max-width: 46rem) {
+    .hero {
+      grid-template-columns: 1fr;
+      align-content: center;
+      gap: 6svh;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 8vw;
+    }
+
+    p {
+      font-size: min(4.4vw, 1.125rem);
+    }
+
+    img {
+      max-width: min(76vw, 45svh);
+    }
+  }
+</style>
