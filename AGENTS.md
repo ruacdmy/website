@@ -8,6 +8,11 @@ astro dev --background
 
 Manage the background server with `astro dev stop`, `astro dev status`, and `astro dev logs`.
 
+Check `astro dev status` before starting a server. If you start one, record its PID.
+After verification, even if a check fails, confirm the PID still matches, run
+`astro dev stop`, and verify shutdown with `astro dev status` before ending the task.
+Do not stop a server you did not start or leave yours running unless the user explicitly requests it.
+
 ## Documentation
 
 Full documentation: https://docs.astro.build
