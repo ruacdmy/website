@@ -12,11 +12,15 @@ interface Props {
 }
 
 const { entry } = Astro.props;
-const { title, date } = entry.data;
+const { title, date, description } = entry.data;
 const { Content } = await render(entry);
 ---
 
-<Layout title={title}>
+<Layout
+  title={title}
+  description={description ?? `響立うなうな学院からのお知らせ（${date}）`}
+  publishedDate={date}
+>
   <main>
     <article>
       <time datetime={date}>{date.replaceAll('-', '.')}</time>

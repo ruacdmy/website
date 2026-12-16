@@ -8,6 +8,7 @@ export const collections = {
     schema: z.object({
       title: z.string().trim().min(1),
       date: z.iso.date(),
+      description: z.string().trim().min(1).optional(),
     }),
   }),
 };
