@@ -2,6 +2,7 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 import Hero from '../components/hero.astro';
+import DiscordButton from '../components/discord-button.astro';
 import Team from '../components/team.astro';
 
 const news: CollectionEntry<'news'>[] = await getCollection('news');
@@ -55,7 +56,10 @@ const activities = [
         <li>部活動のような技術促進対応</li>
         <li>お試し入会可能！</li>
       </ul>
-      <p class="invitation">ご参加お待ちしております！</p>
+      <a class="invitation" href="/about/">
+        うな学についてもっと知る →
+      </a>
+      <DiscordButton />
     </section>
 
     <section id="team">
@@ -206,6 +210,7 @@ const activities = [
   .invitation {
     color: #285ecc;
     font-size: clamp(1.125rem, 2vw, 1.5rem);
+    text-underline-offset: 0.25em;
   }
 
   #activities ol {

@@ -1,0 +1,98 @@
+---
+import Layout from '../layouts/Layout.astro';
+import DiscordButton from '../components/discord-button.astro';
+---
+
+<Layout title="うな学とは？">
+  <main>
+    <h1>うな学とは？</h1>
+    <p>
+      響立うなうな学院、略して「うな学」は、音街ウナが好きな人たちが集まる交流サーバーです。
+      私たちは、ウナの魅力を世界中に届けたいという思いで活動しています。
+    </p>
+
+    <section>
+      <h2>ウナとの出会いは、どの曲でしたか？</h2>
+      <p>
+        「この曲のサビ、ウナの歌声がかっこいい！」「こんなに優しい声でも歌えるんだ！」
+        同じウナの歌声でも、心に残るところは人それぞれ。あなたが何度も聴いてきた一曲が、誰かにとって初めて聴くウナの曲になるかもしれません。
+      </p>
+      <p>ウナを知ったばかりなら、ぜひ「みんなのおすすめを教えて！」と声をかけてみてください。</p>
+    </section>
+
+    <section>
+      <h2>部活のように、仲間と学ぶ</h2>
+      <p>
+        「ウナに自分の曲を歌ってほしい」「大好きな曲のイメージを絵にしたい」
+        そんなときは、作りかけの作品を見せ合ったり、うまくいかないところを相談したりしながら、仲間と一緒に創作のこつを学べます。
+      </p>
+      <p>
+        弊学では「音街ウナ総合学力試験」や「音街ウナ入門楽曲コンテスト」など、さまざまなイベントを開催しております。
+        これまでの取り組みは<a href="/#activities">活動実績</a>で紹介しています。
+      </p>
+    </section>
+
+    <section>
+      <h2>まずはお試しで</h2>
+      <p>
+        うな学では、年齢や創作経験を問わず、ウナが好きな方を歓迎しています。
+        まずは雰囲気を知りたい方も、お試し入会で気軽に遊びに来てください。
+        <a href="/#team">運営メンバー</a>一同、お待ちしています！
+      </p>
+      <DiscordButton />
+    </section>
+
+    <a href="/">← トップページへ戻る</a>
+  </main>
+</Layout>
+
+<style>
+  main {
+    max-width: 44rem;
+    margin: auto;
+    padding: clamp(3rem, 8vw, 7rem) 6vw;
+    color: #182f56;
+    font-size: clamp(1rem, 1.5vw, 1.125rem);
+    line-height: 2;
+  }
+
+  h1,
+  h2 {
+    margin: 0 0 1rem;
+    font-weight: 400;
+    line-height: 1.5;
+    text-wrap: balance;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 5vw, 2.75rem);
+    text-align: center;
+  }
+
+  h1::after {
+    content: '';
+    display: block;
+    width: 3rem;
+    height: 3px;
+    margin: 1rem auto 2rem;
+    background: #70a1ff;
+  }
+
+  h2 {
+    margin-top: 2.5rem;
+    color: #285ecc;
+    font-size: clamp(1.25rem, 3vw, 1.625rem);
+  }
+
+  a {
+    color: #285ecc;
+    text-underline-offset: 0.25em;
+  }
+
+  main > a {
+    display: block;
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #cbdcf8;
+  }
+</style>
