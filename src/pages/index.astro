@@ -2,11 +2,23 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 import Hero from '../components/hero.astro';
+import Team from '../components/team.astro';
 
 const news: CollectionEntry<'news'>[] = await getCollection('news');
 const latestNews = news
   .toSorted((a, b) => b.data.date.localeCompare(a.data.date) || a.id.localeCompare(b.id))
   .slice(0, 5);
+
+const activities = [
+  {
+    date: '2026-12-16',
+    title: '響立うなうな学院のホームページを公開',
+  },
+  {
+    date: '2025-12-15',
+    title: '2026年度音街ウナ総合学力試験を開催',
+  },
+];
 ---
 
 <Layout>
@@ -46,14 +58,21 @@ const latestNews = news
       <p class="invitation">ご参加お待ちしております！</p>
     </section>
 
-    <section id="activities">
-      <h2>活動実績</h2>
-      <p>これまでの活動を紹介するページを準備しています。</p>
-    </section>
-
     <section id="team">
       <h2>運営紹介</h2>
-      <p>運営メンバーの紹介を準備しています。</p>
+      <Team />
+    </section>
+
+    <section id="activities">
+      <h2>活動実績</h2>
+      <ol>
+        {activities.map(({ date, title }) => (
+          <li>
+            <time datetime={date}>{date.replaceAll('-', '.')}</time>
+            <h3>{title}</h3>
+          </li>
+        ))}
+      </ol>
     </section>
   </main>
 </Layout>
@@ -187,5 +206,50 @@ const latestNews = news
   .invitation {
     color: #285ecc;
     font-size: clamp(1.125rem, 2vw, 1.5rem);
+  }
+
+  #activities ol {
+    max-width: 50rem;
+    margin: 0 auto;
+    padding: 0 0 0 0.5rem;
+    list-style: none;
+    text-align: left;
+  }
+
+  #activities li {
+    position: relative;
+    padding: 1rem 0 1rem clamp(1.5rem, 4vw, 3rem);
+    border-left: 2px solid #b7cffb;
+  }
+
+  #activities li::before {
+    content: '';
+    position: absolute;
+    top: 1.375rem;
+    left: -1px;
+    transform: translateX(-50%);
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 50%;
+    background: #285ecc;
+    box-shadow: 0 0 0 5px #d6e4ff;
+  }
+
+  #activities time {
+    color: #285ecc;
+    line-height: 1.5rem;
+  }
+
+  #activities h3 {
+    margin: 0.5rem 0 0;
+    font-size: clamp(1.25rem, 2.5vw, 1.625rem);
+    font-weight: 400;
+    text-wrap: balance;
+  }
+
+  #activities p {
+    margin-inline: 0;
+    font-size: 1.0625rem;
+    text-wrap: pretty;
   }
 </style>
