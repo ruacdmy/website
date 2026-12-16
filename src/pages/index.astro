@@ -2,6 +2,7 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 import Hero from '../components/hero.astro';
+import Team from '../components/team.astro';
 
 const news: CollectionEntry<'news'>[] = await getCollection('news');
 const latestNews = news
@@ -59,13 +60,13 @@ const activities = [
 
     <section id="team">
       <h2>運営紹介</h2>
-      <p>運営メンバーの紹介を準備しています。</p>
+      <Team />
     </section>
 
     <section id="activities">
       <h2>活動実績</h2>
       <ol>
-        {activities.map(({ date, title, }) => (
+        {activities.map(({ date, title }) => (
           <li>
             <time datetime={date}>{date.replaceAll('-', '.')}</time>
             <h3>{title}</h3>
