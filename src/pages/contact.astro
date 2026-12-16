@@ -1,0 +1,159 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { discordInviteUrl, xUsername } from '../data/contact';
+---
+
+<Layout title="お問い合わせ">
+  <main>
+    <h1>お問い合わせ</h1>
+    <p>
+      入会やイベントに関するご質問は、
+      <br />
+      お気軽にうな学の運営まで。
+    </p>
+
+    <div class="channels">
+      <section class="discord">
+        <h2>
+          <svg viewBox="0 0 24 24" width="36" height="36" aria-hidden="true">
+            <path
+              fill="currentColor"
+              fill-rule="evenodd"
+              d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.2a18 18 0 0 0-5.6 0L8.6 3a19.8 19.8 0 0 0-4.9 1.4C.6 9 .1 13.4.3 17.8a20 20 0 0 0 6 3.1l1.2-2a12 12 0 0 1-2-1l.5-.4a14.5 14.5 0 0 0 12 0l.5.4a12 12 0 0 1-2 1l1.2 2a20 20 0 0 0 6-3.1c.2-4.4-.3-8.8-3.4-13.4ZM8 15.4a2.1 2.5 0 1 1 0-5 2.1 2.5 0 1 1 0 5Zm8 0a2.1 2.5 0 1 1 0-5 2.1 2.5 0 1 1 0 5Z"
+            />
+          </svg>
+          Discord
+        </h2>
+        <p>
+          サーバーに参加したら、
+          <br />
+          運営にお声がけください。
+        </p>
+        <a href={discordInviteUrl}>
+          Discordに参加する <span aria-hidden="true">↗</span>
+        </a>
+      </section>
+
+      <section>
+        <h2>
+          <svg viewBox="0 0 24 24" width="28" height="28" aria-label="X" role="img">
+            <path
+              fill="currentColor"
+              fill-rule="evenodd"
+              d="M1 1h6.6l5.8 8 7-8h2.2l-8.2 9.4L23.5 23h-6.6l-6.3-8.7L3 23H.8l8.8-10.1L1 1Zm3 1.6 13.7 18.8h2.8L6.8 2.6H4Z"
+            />
+          </svg>
+          @{xUsername}
+        </h2>
+        <p>
+          サーバー参加前のご質問は、
+          <br />
+          Xのメンションでもどうぞ。
+        </p>
+        <a href={`https://x.com/${xUsername}`}>
+          公式Xを開く <span aria-hidden="true">↗</span>
+        </a>
+      </section>
+    </div>
+
+    <p class="notice">公開の場では、本名や連絡先などの個人情報を書き込まないでください。</p>
+    <a href="/">← トップページへ戻る</a>
+  </main>
+</Layout>
+
+<style>
+  main {
+    max-width: 54rem;
+    margin: auto;
+    padding: clamp(3rem, 6vw, 6rem) 6vw;
+    color: #182f56;
+    font-size: clamp(1rem, 1.5vw, 1.125rem);
+    line-height: 2;
+    text-align: center;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(2rem, 5vw, 2.75rem);
+    font-weight: 400;
+    line-height: 1.5;
+  }
+
+  h1::after {
+    content: '';
+    display: block;
+    width: 3rem;
+    height: 3px;
+    margin: 1rem auto 2rem;
+    background: #70a1ff;
+  }
+
+  p {
+    margin: 0;
+    text-wrap: balance;
+  }
+
+  .channels {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+    gap: 1.5rem;
+    margin: 2.5rem 0 1.5rem;
+  }
+
+  section {
+    --accent: #182f56;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: 1.25rem;
+    padding: 2rem clamp(1rem, 3vw, 2rem);
+    border-radius: 1rem;
+    background: #f3f7ff;
+  }
+
+  .discord {
+    --accent: #5865f2;
+  }
+
+  h2 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    margin: 0;
+    font: 600 1.5rem/1.5 sans-serif;
+  }
+
+  svg {
+    color: var(--accent);
+  }
+
+  section a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 0.75rem;
+    border-radius: 2rem;
+    background: var(--accent);
+    color: white;
+    text-decoration: none;
+  }
+
+  section a:is(:hover, :focus-visible) {
+    filter: brightness(0.85);
+  }
+
+  .notice {
+    font-size: 1rem;
+  }
+
+  main > a {
+    display: block;
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #cbdcf8;
+    text-align: left;
+    color: #285ecc;
+    text-underline-offset: 0.25em;
+  }
+</style>
