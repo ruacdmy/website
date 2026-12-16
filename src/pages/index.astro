@@ -65,7 +65,7 @@ const activities = [
     <section id="activities">
       <h2>活動実績</h2>
       <ol>
-        {activities.map(({ date, title, description }) => (
+        {activities.map(({ date, title, }) => (
           <li>
             <time datetime={date}>{date.replaceAll('-', '.')}</time>
             <h3>{title}</h3>
