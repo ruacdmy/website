@@ -51,30 +51,26 @@ Astro では `src/pages/` 内のファイルの位置からページの URL が�
 
 ### 新しいページを作る
 
-`src/pages/about.astro` を作成し、次の内容を保存します。
+以下は `src/pages/about.astro` を新規に作る場合の例です。すでにページがある場合は上書きせず、既存の `<Layout>` に渡している値を確認します。
 
 ```astro
 ---
+import Layout from '../layouts/Layout.astro';
+
 const title = '学院案内';
 ---
 
-<!doctype html>
-<html lang="ja">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width" />
-    <title>{title} | 響立うなうな学院</title>
-  </head>
-  <body>
-    <main>
-      <h1>{title}</h1>
-      <a href="/">トップページへ戻る</a>
-    </main>
-  </body>
-</html>
+<Layout title={title} description="響立うなうな学院の活動とお試し入会について紹介します。">
+  <main>
+    <h1>{title}</h1>
+    <a href="/">トップページへ戻る</a>
+  </main>
+</Layout>
 ```
 
 先頭の `---` で囲んだ部分で変数を定義し、下の HTML で `{title}` と書いて使います。この例ではタブのタイトルとページの見出しに同じ値を使っています。[Astro コンポーネントの構文](https://docs.astro.build/en/basics/astro-components/)も参考にしてください。
+
+[共通レイアウト](../src/layouts/Layout.astro) は `title` と `description` を OGP と X カードにも使います。`description` は必須です。`title` を省略すると学院名だけが表示されます。共有画像は全ページ共通の [public/ogp.png](../public/ogp.png)（1200 × 630 ピクセル）です。
 
 ### トップページからリンクする
 
@@ -94,12 +90,15 @@ const title = '学院案内';
 ---
 title: 体験入会のお知らせ
 date: '2026-12-16'
+description: うな学の体験入会の流れと、Discord での参加方法を紹介します。
 ---
 
 ここに記事の本文を書きます。
 ```
 
 `title` と `date`（YYYY-MM-DD）は必須です。トップページには日付が新しい順に最大 5 件を表示します。同日は記事 ID の昇順です。日付は予約公開用ではなく、未来の日付でもビルド時にページが生成されます。
+
+`description` は任意です。記事を共有したときに表示したい説明文を書きます。省略すると「響立うなうな学院からのお知らせ（2026-12-16）」のように記事の日付を使った説明文が入ります。
 
 `bun run dev` を実行し、表示された URL をブラウザで開きます。新着情報から記事を開き、本文と「新着情報に戻る」リンクを確認します。6 件目以降は個別 URL で確認できます。確認後は Ctrl+C で停止してから同じターミナルを使います。
 
