@@ -7,7 +7,7 @@ import DiscordButton from '../components/discord-button.astro';
   <main>
     <h1>うな学とは？</h1>
     <p>
-      響立うなうな学院、略して「うな学」は、音街ウナが好きな人たちが集まる交流サーバーです。
+      <ruby><ruby>響立<rt>ひびきりつ</rt></ruby><rt>きょうりつ</rt></ruby>うなうな学院、略して「うな学」は、音街ウナが好きな人たちが集まる交流サーバーです。
       私たちは、ウナの魅力を世界中に届けたいという思いで活動しています。
     </p>
 
@@ -54,6 +54,18 @@ import DiscordButton from '../components/discord-button.astro';
     color: #182f56;
     font-size: clamp(1rem, 1.5vw, 1.125rem);
     line-height: 2;
+  }
+
+  ruby {
+    ruby-align: center;
+  }
+
+  p > ruby {
+    ruby-position: under;
+  }
+
+  ruby > ruby {
+    ruby-position: over;
   }
 
   h1,
