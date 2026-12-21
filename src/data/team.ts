@@ -34,4 +34,17 @@ export const members: Member[] = [
       },
     ],
   },
+  {
+    name: 'サイスク',
+    role: '教員',
+    reading: 'さいすくぼーる',
+    message: '音街ウナを広められるように頑張ります！',
+    icon: '/team/saikus.jpg',
+    socials: [
+      {
+        label: 'X',
+        url: 'https://x.com/Asagiri_ao1',
+      },
+    ],
+  },
 ];
