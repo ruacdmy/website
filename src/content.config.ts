@@ -1,5 +1,6 @@
 import { defineCollection } from 'astro:content';
 import { z } from 'astro/zod';
+import { sanitizeNewsHtml } from './lib/sanitize-news-html';
 
 const newsResponse = z.object({
   totalCount: z.number().int().nonnegative(),
@@ -57,7 +58,7 @@ export const collections = {
               id,
               data: {
                 title,
-                body,
+                body: sanitizeNewsHtml(body),
                 description: description?.trim() || undefined,
                 date: newsDate(date || publishedAt || createdAt),
               },

@@ -1,6 +1,7 @@
 ---
 import { getCollection, type CollectionEntry } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
+import { sanitizeNewsHtml } from '../../lib/sanitize-news-html';
 
 export async function getStaticPaths() {
   const news: CollectionEntry<'news'>[] = await getCollection('news');
@@ -13,6 +14,7 @@ interface Props {
 
 const { entry } = Astro.props;
 const { title, date, description, body } = entry.data;
+const safeBody = sanitizeNewsHtml(body);
 ---
 
 <Layout
@@ -24,7 +26,7 @@ const { title, date, description, body } = entry.data;
     <article>
       <time datetime={date}>{date.replaceAll('-', '.')}</time>
       <h1>{title}</h1>
-      <Fragment set:html={body} />
+      <Fragment set:html={safeBody} />
     </article>
     <a href="/#news">← 新着情報に戻る</a>
   </main>
