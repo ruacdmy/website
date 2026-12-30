@@ -1,5 +1,5 @@
 ---
-import { getCollection, render, type CollectionEntry } from 'astro:content';
+import { getCollection, type CollectionEntry } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 
 export async function getStaticPaths() {
@@ -12,8 +12,7 @@ interface Props {
 }
 
 const { entry } = Astro.props;
-const { title, date, description } = entry.data;
-const { Content } = await render(entry);
+const { title, date, description, body } = entry.data;
 ---
 
 <Layout
@@ -25,7 +24,7 @@ const { Content } = await render(entry);
     <article>
       <time datetime={date}>{date.replaceAll('-', '.')}</time>
       <h1>{title}</h1>
-      <Content />
+      <Fragment set:html={body} />
     </article>
     <a href="/#news">← 新着情報に戻る</a>
   </main>
@@ -43,7 +42,8 @@ const { Content } = await render(entry);
   }
 
   time,
-  a {
+  a,
+  article :global(a) {
     color: #285ecc;
   }
 

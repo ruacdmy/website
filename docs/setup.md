@@ -20,7 +20,24 @@ bun install
 
 クローン済みの場合は、`package.json` があるディレクトリで `bun install` を実行します。以降のコマンドも同じ場所で実行します。
 
-## 3. 起動を確認する
+## 3. 新着情報を表示する場合は microCMS を設定する
+
+新着情報を使わない場合は、この手順を省略できます。両方の変数が未設定なら、警告が出て新着情報が 0 件の状態で起動・ビルドできます。片方だけ設定するとエラーになります。
+
+`.env` がなければ、[.env.example](../.env.example) をコピーします。
+
+```sh
+cp .env.example .env
+```
+
+`.env` を開き、次の値を設定して保存します。
+
+- `MICROCMS_SERVICE_DOMAIN` にサービスドメイン（例として `https://example.microcms.io` なら `example`）を入力します。
+- `MICROCMS_API_KEY` に `news` の GET 権限を持つ API キーを入力します。
+
+API キーは `.env.example` に書かず、`.env` はコミットしません。設定を変更したら開発サーバーを再起動します。
+
+## 4. 起動を確認する
 
 ```sh
 bun run dev
